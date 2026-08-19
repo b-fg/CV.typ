@@ -39,7 +39,7 @@ Instead of citing every key by hand, a whole BibTeX entry type is listed in one 
 - Formatting mirrors the `apalike-refs.bst` output of the LaTeX CV: `Authors (year). Title. Venue, vol(num):pages. (doi, eprint, url)`; per-type rules live in `template/bib.typ` (`_fmt-article`, `_fmt-inproceedings`, `_fmt-misc`, `_fmt-grant`, `_fmt-bill`, ...). Titles are printed as written in the `.bib` (no lower-casing).
 - Field values may contain LaTeX-isms: nested braces, `\'{o}`-style accents, `--`/`---`, ``` ``quotes'' ```, `\&`, `~`, and inline `$math$` (translated to Typst math; unknown macros raise a compile error so they are easy to spot).
 
-Why not Typst's built-in `bibliography()`? It cannot be split into per-type lists with their own numbering/formatting, and on this `.bib` its BibTeX importer silently mangles things the CV relies on: `year = {2026, submitted}` loses the "submitted", initials such as `G.D.` become `G.`, `@grant`/`@bill` entries render as `Title. (2026,).`, and the `eprint` links are dropped. Parsing the file ourselves keeps full control and stays transparent (it is ~150 lines of Typst).
+<!-- Why not Typst's built-in `bibliography()`? It cannot be split into per-type lists with their own numbering/formatting, and on this `.bib` its BibTeX importer silently mangles things the CV relies on: `year = {2026, submitted}` loses the "submitted", initials such as `G.D.` become `G.`, `@grant`/`@bill` entries render as `Title. (2026,).`, and the `eprint` links are dropped. Parsing the file ourselves keeps full control and stays transparent (it is ~150 lines of Typst). -->
 
 ## Workflow
 

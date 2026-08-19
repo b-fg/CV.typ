@@ -1,4 +1,4 @@
-name: CI # builds the CV with Typst and publishes it to the "latest" release
+name: CI # builds the CV with Typst, publishes it to the "latest" release, and triggers CI of personal webpage
 #
 # Design: CI never commits to `main`. Build outputs (main.pdf and the Google
 # Scholar cache) are uploaded as assets of a rolling GitHub Release tagged
@@ -79,3 +79,21 @@ jobs:
           fi
           gh release upload "$RELEASE_TAG" main.pdf .scholar_cache/scholar_data.json --clobber
           gh release edit "$RELEASE_TAG" --title "Latest CV" --notes-file "$RUNNER_TEMP/notes.md"
+
+  # Rebuild the personal website, which fetches main.bib and the Scholar
+  # metrics from this repo (needs a PAT secret with `workflow` scope).
+  trigger:
+    runs-on: ubuntu-latest
+    needs: build # the website downloads scholar_data.json from the release, so wait for it
+    steps:
+    - name: Trigger workflow on b-fg.github.io
+      uses: actions/github-script@v7
+      with:
+        github-token: ${{ secrets.PAT }}
+        script: |
+          await github.rest.actions.createWorkflowDispatch({
+            owner: 'b-fg',
+            repo: 'b-fg.github.io',
+            workflow_id: 'jekyll.yml',
+            ref: 'main'
+          })

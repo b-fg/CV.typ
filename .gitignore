@@ -1,0 +1,8 @@
+# Build outputs published by CI to the "latest" GitHub release -- not tracked on main
+build/
+main.pdf
+.scholar_cache/
+
+# Editor files
+.vscode/
+*~

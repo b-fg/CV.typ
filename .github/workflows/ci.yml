@@ -1,0 +1,81 @@
+name: CI # builds the CV with Typst and publishes it to the "latest" release
+#
+# Design: CI never commits to `main`. Build outputs (main.pdf and the Google
+# Scholar cache) are uploaded as assets of a rolling GitHub Release tagged
+# `latest`, so the local clone never falls behind the remote after a push.
+#
+# Stable download URL:
+#   https://github.com/b-fg/CV.typ/releases/latest/download/main.pdf
+on:
+  push:
+    branches: ["main"]
+
+  # Weekly refresh of the Google Scholar metrics
+  schedule:
+    - cron: "0 0 * * 1"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to create/update the release and its assets
+
+concurrency:
+  group: cv-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: latest
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.12
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: ^0.15.0 # keep in sync with the version used locally
+
+      - name: Restore previous Google Scholar data (fallback if SerpAPI fails)
+        run: |
+          mkdir -p .scholar_cache
+          gh release download "$RELEASE_TAG" --pattern scholar_data.json --dir .scholar_cache --clobber \
+            || echo "No previous scholar data in release '$RELEASE_TAG' (first run?)"
+
+      - name: Update Google Scholar stats
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests bs4
+          python get_scholar_data.py
+
+      - name: Compile Typst document
+        run: typst compile main.typ main.pdf
+
+      - name: Upload PDF as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDF
+          path: main.pdf
+
+      - name: Publish main.pdf and Google Scholar data to the release
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Rolling release: assets are overwritten by CI on every build.
+
+          Last build: $(date -u +'%Y-%m-%d %H:%M UTC') from commit ${GITHUB_SHA::7}.
+          Download: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/main.pdf
+          EOF
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --title "Latest CV" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release upload "$RELEASE_TAG" main.pdf .scholar_cache/scholar_data.json --clobber
+          gh release edit "$RELEASE_TAG" --title "Latest CV" --notes-file "$RUNNER_TEMP/notes.md"

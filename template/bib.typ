@@ -367,9 +367,13 @@
 //   type:    a type string or an array of types, e.g. ("proceedings", "conference")
 //   keys:    explicit keys (kept in the given order unless sort is set)
 //   exclude: keys to drop
-//   sort:    auto (newest first when selecting by type, given order for keys),
-//            "year" (newest first; year then month, stable w.r.t. file order),
-//            "year-asc", or none (file order)
+//   sort:    how to order the selection:
+//              "year"  newest year first; within a year the .bib file order is
+//                      kept (the sort is stable), so you still control the order
+//                      by where you put an entry in main.bib  [default for type:]
+//              "date"  like "year" but also by month (newest first) when given
+//              none    plain .bib file order  [default for keys:]
+//              "year-asc" / "date-asc"  oldest first
 #let bib-select(entries, type: none, keys: none, exclude: (), sort: auto) = {
   let sel = if keys != none {
     keys.map(k => {
@@ -383,9 +387,13 @@
   }
   sel = sel.filter(e => e.key not in exclude)
   let sort = if sort == auto { if keys != none { none } else { "year" } } else { sort }
-  if sort == "year" { sel.sorted(key: e => -(year-of(e) * 100 + month-of(e))) }
-  else if sort == "year-asc" { sel.sorted(key: e => year-of(e) * 100 + month-of(e)) }
-  else { sel }
+  let date(e) = year-of(e) * 100 + month-of(e)
+  if sort == "year" { sel.sorted(key: e => -year-of(e)) }          // stable: file order within a year
+  else if sort == "year-asc" { sel.sorted(key: year-of) }
+  else if sort == "date" { sel.sorted(key: e => -date(e)) }
+  else if sort == "date-asc" { sel.sorted(key: date) }
+  else if sort == none { sel }
+  else { panic("bib-select: unknown sort '" + repr(sort) + "'") }
 }
 
 // A numbered (by default reverse-numbered, like etaremune) or bulleted list

@@ -33,7 +33,7 @@ Instead of citing every key by hand, a whole BibTeX entry type is listed in one 
 #bib-list(refs, keys: ("Font2024SmartSOD2D", "Weymouth2023WaterLily"), numbering: none)  // hand-picked, bulleted
 ```
 
-- `sort:` is `auto` (newest first by `year` then `month`, keeping the file order within a year; hand-picked `keys` keep their order), `"year"`, `"year-asc"`, or `none` (file order).
+- Ordering (`sort:`): by default a type list is sorted by **year only**, newest first, and *within a year your `main.bib` file order is kept* (stable sort), so you keep controlling the order by where you place an entry in the file. Other policies: `"date"` (year then month), `none` (pure file order), `"year-asc"`/`"date-asc"` (oldest first). Hand-picked `keys:` keep the given order.
 - `numbering: none` gives a bullet list; otherwise a reverse-numbered `enum` (set `reversed: false` to count up).
 - `bib-select(...)` returns the selected entries as data, and `format-entry(e)` formats a single one, if you need something custom.
 - Formatting mirrors the `apalike-refs.bst` output of the LaTeX CV: `Authors (year). Title. Venue, vol(num):pages. (doi, eprint, url)`; per-type rules live in `template/bib.typ` (`_fmt-article`, `_fmt-inproceedings`, `_fmt-misc`, `_fmt-grant`, `_fmt-bill`, ...). Titles are printed as written in the `.bib` (no lower-casing).

@@ -199,6 +199,6 @@
 
 #section[Open science statement][
   I advocate for open science.
-  Most of my papers have an e-print version that can be downloaded for free either on #link("https://arxiv.org/search/physics?searchtype=author&query=Font%2C+B")[arXiv] or #link("https://b-fg.github.io/_pages/publications.html")[my website.]
-  The software I develop is also open-source, and you can find it in my #link("https://github.com/b-fg")[Github repository].
+  Most of my papers have an e-print version that can be downloaded for free either on #link("https://arxiv.org/search/physics?searchtype=author&query=Font%2C+B")[arXiv] or #link("https://b-fg.github.io/publications")[my website.]
+  The software I develop is also open-source, and you can find it in my #link("https://github.com/b-fg")[GitHub repository].
 ]

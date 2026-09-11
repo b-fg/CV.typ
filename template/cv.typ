@@ -40,7 +40,7 @@
       #counter(page).display()
     ],
   )
-  set text(size: 10pt, lang: "en") // font: "New Computer Modern"
+  set text(size: 11pt, lang: "en") // font: "New Computer Modern"
   set par(justify: true)
   show link: set text(fill: link-color)
   set list(marker: bullet, indent: 1em, body-indent: 0.6em, spacing: 0.8em)

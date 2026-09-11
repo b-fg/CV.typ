@@ -108,6 +108,7 @@
 
 #section[Reviewer][
   #rev-enum(
+    link("https://arc.aiaa.org/journal/AIAAJ")[AIAA Journal],
     link("https://www.sciencedirect.com/journal/journal-of-computational-physics")[Journal of Computational Physics],
     link("https://www.cambridge.org/core/journals/journal-of-fluid-mechanics")[Journal of Fluid Mechanics],
     link("https://www.nature.com/ncomms/")[Nature Communications],

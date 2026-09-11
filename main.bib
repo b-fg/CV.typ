@@ -1,11 +1,12 @@
 # Journal Articles
 @article{Rubio2026,
-  doi = {10.48550/arXiv.2512.04574},
-  eprint = {https://arxiv.org/pdf/2512.04574},
+  doi = {10.1016/j.jcp.2026.115374},
+  eprint = {https://www.sciencedirect.com/science/article/pii/S0021999126007230/pdfft?md5=20d84889f3065b1252ac18d80ceb5f2c&pid=1-s2.0-S0021999126007230-main.pdf},
   author = {Rubio, G. and Ntoukas, G. and Chávez-Módena, M. and Mariño, O. and Font, B. and Lehmkuhl, O. and Valero, E. and Ferrer, E.},
   title = {Can explicit subgrid models enhance implicit {LES} simulations? A very high-order-solver perspective},
   journal = {Journal of Computational Physics},
-  year = {2026, accepted},
+  year = {2026},
+  pages = {115374},
   abstract = {High-order discontinuous Galerkin (DG) methods offer excellent accuracy for turbulent-flow simulations and are increasingly attractive on GPU-oriented architectures, where high polynomial orders can improve arithmetic intensity. However, very high-order under-resolved simulations remain sensitive to the balance between numerical and modeled dissipation. We investigate how explicit Vreman subgrid-scale (SGS) modeling interacts with dissipation from split-form stabilization and Riemann solvers in a DGSEM framework. Using the three-dimensional Taylor-Green vortex at Re=1600 and in the inviscid limit, we assess kinetic-energy dissipation, spectral accuracy, and stability across well-resolved, under-resolved viscous, and strongly under-resolved regimes, comparing lower- and very high-order configurations at similar degrees of freedom. The usefulness of explicit SGS modeling depends strongly on resolution, polynomial order, and the numerical dissipation already present. In the well-resolved cases considered, Vreman modeling does not improve accuracy because its active wavenumber range overlaps with the scheme's inherent dissipation. At similar degrees of freedom, lower-order simulations introduce stronger damping near the smallest resolved scales, whereas very high-order simulations preserve more spectral content but are more susceptible to high-wavenumber energy accumulation when dissipation is insufficient. Under stronger under-resolution, a weak SGS contribution can control this accumulation, while excessive SGS dissipation degrades intermediate scales. These results identify regimes in which explicit SGS modeling is beneficial, neutral, or detrimental, and provide practical guidance for selecting dissipation mechanisms in very high-order DG turbulence simulations suited to modern GPU architectures.}
 }
 

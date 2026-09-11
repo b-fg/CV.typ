@@ -138,15 +138,21 @@ class ScholarStats:
             logger.error(f"Failed to save to cache: {e}")
 
     def load_from_cache(self):
-        """Load data from the local cache file, falling back to the release asset"""
+        """Load fallback data: the release asset published by CI is preferred over
+        the local cache file, since the local file can be arbitrarily stale"""
+        data = self.load_from_release()
+        if data:
+            return data
+
         try:
             if self.CACHE_FILE_JSON.exists():
+                logger.info(f"Using local cache file {self.CACHE_FILE_JSON}")
                 with open(self.CACHE_FILE_JSON, 'r') as f:
                     return json.load(f)
         except (json.JSONDecodeError, IOError) as e:
             logger.warning(f"Failed to load from cache: {e}")
 
-        return self.load_from_release()
+        return None
 
     def load_from_release(self):
         """Download the scholar data last published by CI (GitHub release asset)"""
